@@ -1,0 +1,70 @@
+#include <kipr/wombat.h>
+int x = 2027;
+int main()
+{
+    printf("Hello World\n");
+     printf("3=right 0=left 1 = claw 2= door\n");
+    printf("servo 0= claw servo 3= funle\n");
+    enable_servos();
+    set_servo_position(3,2047);
+    msleep(200);
+     motor(1,-50);
+    msleep(1000);
+    ao();
+    msleep(100);
+    motor(3,-40);
+    motor(0,80);
+    msleep(500);//700
+    motor(3,100);
+    motor(0,100);
+    msleep(1800);
+    cmpc(3);
+    while(gmpc(3)<3000)
+    {
+        if(gmpc(3)%500 == 0)
+        {
+            ao();
+            msleep(1000);
+                while (x>1000)
+            {
+                 set_servo_position(3,x);
+            msleep(100);
+                x=x-50;
+            }
+            x=2027;
+            set_servo_position(3,2027);
+            msleep(100);
+                ao();
+            msleep(1000);
+            motor(0,20);
+            msleep(100); //pom pair  
+        }
+        if(gmpc(3)%2000 == 0)
+        {
+            ao();
+            msleep(100);
+            motor(1,-50);
+            msleep(1000);
+             ao();
+            msleep(100);
+            motor(3,20);
+   			motor(0,30);
+            msleep(500);//cube
+        }
+    if(analog(0)<=3500)
+    {
+           motor(0,-10);
+           motor(3,20);
+                printf("wht\n");
+   }
+   if (analog(0)>3500)
+   {
+       		motor(3,20);
+           motor(0,25);
+            printf("blk\n");
+   }
+        
+    }
+    disable_servos();
+    return 0;
+}
